@@ -71,7 +71,7 @@ logging.basicConfig(
     level=logging.INFO
 )
 logger = logging.getLogger(__name__)
-client = MongoClient('mongodb+srv://Joybot:Joybot123@joybot.toar6.mongodb.net/?retryWrites=true&w=majority')
+client = MongoClient(os.environ['MONGO_URI'])
 db = client['telegram_bot']
 user_collection = db['users']
 genshin_collection = db['genshin_users']
