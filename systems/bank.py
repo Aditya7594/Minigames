@@ -1,3 +1,4 @@
+import os
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, CallbackContext, ChatMemberHandler, filters,ChatMemberHandler
 from pymongo import MongoClient
@@ -6,7 +7,7 @@ from datetime import datetime, timedelta
 from functools import wraps
 
 # MongoDB connection setup
-client = MongoClient('mongodb+srv://Joybot:Joybot123@joybot.toar6.mongodb.net/?retryWrites=true&w=majority&appName=Joybot')
+client = MongoClient(os.environ['MONGO_URI'])
 db = client['telegram_bot']
 users_collection = db['users']
 genshin_collection = db['genshin_users']

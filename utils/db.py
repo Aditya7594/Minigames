@@ -1,3 +1,4 @@
+import os
 from pymongo import MongoClient
 import logging
 
@@ -10,7 +11,7 @@ logger = logging.getLogger(__name__)
 
 # Connection String
 # PRO TIP: In a real production app, use environment variables!
-MONGO_URI = 'mongodb+srv://Joybot:Joybot123@joybot.toar6.mongodb.net/?retryWrites=true&w=majority&appName=Joybot'
+MONGO_URI = os.environ['MONGO_URI']
 
 try:
     client = MongoClient(MONGO_URI)

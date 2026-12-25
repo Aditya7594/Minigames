@@ -20,7 +20,7 @@ pip install -r requirements.txt
 python -m bot
 ```
 
-The bot needs a Telegram bot token (read from `utils/token_1.py`) and a MongoDB database. Never commit real credentials.
+The bot needs a Telegram bot token in `BOT_TOKEN` and a MongoDB connection string in `MONGO_URI`. Never commit real credentials.
 
 ---
 

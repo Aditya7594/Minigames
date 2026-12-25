@@ -1,3 +1,4 @@
+import os
 import json
 import random
 from datetime import datetime, timezone, timedelta, time
@@ -6,7 +7,7 @@ from telegram.ext import ContextTypes
 from pymongo import MongoClient
 
 # MongoDB setup
-client = MongoClient('mongodb+srv://Joybot:Joybot123@joybot.toar6.mongodb.net/?retryWrites=true&w=majority')
+client = MongoClient(os.environ['MONGO_URI'])
 db = client['telegram_bot']
 user_collection = db['users']
 chat_levels_collection = db['chat_levels']

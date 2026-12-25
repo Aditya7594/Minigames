@@ -9,7 +9,7 @@ import pytz
 import random
 
 # Connect to MongoDB
-client = MongoClient('mongodb+srv://Joybot:Joybot123@joybot.toar6.mongodb.net/?retryWrites=true&w=majority')
+client = MongoClient(os.environ['MONGO_URI'])
 db = client['telegram_bot']
 user_collection = db['users']
 shop_collection = db['shop']

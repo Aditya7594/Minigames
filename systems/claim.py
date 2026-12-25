@@ -1,3 +1,4 @@
+import os
 import random
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import CallbackQueryHandler, CallbackContext, CommandHandler
@@ -6,7 +7,7 @@ from pymongo import MongoClient
 import asyncio
 
 # MongoDB client setup
-client = MongoClient('mongodb+srv://Joybot:Joybot123@joybot.toar6.mongodb.net/?retryWrites=true&w=majority&appName=Joybot')
+client = MongoClient(os.environ['MONGO_URI'])
 db = client['telegram_bot']
 users_collection = db['users']
 

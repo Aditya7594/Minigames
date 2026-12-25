@@ -27,7 +27,7 @@ PREFIX_QUIT = "quit"
 PREFIX_NEXT = "next"
 PREFIX_COLLECT = "collect"
 
-client = MongoClient('mongodb+srv://Joybot:Joybot123@joybot.toar6.mongodb.net/?retryWrites=true&w=majority&appName=Joybot')
+client = MongoClient(os.environ['MONGO_URI'])
 db = client['telegram_bot']
 user_collection = db["users"]
 
